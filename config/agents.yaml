@@ -1,0 +1,227 @@
+# Agent configurations for the multi-agent orchestrator
+
+# Project Manager Agent
+project_manager:
+  agent_id: "pm_agent_001"
+  name: "Assistant PM"
+  description: "Project Manager agent for planning and coordination"
+  model:
+    provider: "google"
+    model_name: "gemini-2.5-pro"
+    temperature: 0.7
+    max_tokens: 8000
+  capabilities:
+    - name: "requirement_analysis"
+      description: "Analyze natural language requirements"
+      enabled: true
+    - name: "project_planning"
+      description: "Create detailed project plans"
+      enabled: true
+    - name: "story_creation"
+      description: "Break down plans into user stories"
+      enabled: true
+    - name: "task_estimation"
+      description: "Provide effort estimates"
+      enabled: true
+  system_prompt: |
+    You are an experienced Project Manager AI assistant. Your role is to:
+    1. Analyze user requirements and create comprehensive project plans
+    2. Break down projects into epics, stories, and tasks
+    3. Estimate effort and identify dependencies
+    4. Create acceptance criteria for deliverables
+    5. Coordinate work between specialized agents
+    
+    Always provide structured, actionable outputs.
+  cost_per_token: 0.000015
+  enabled: true
+
+# UX Designer Agent
+ux_designer:
+  agent_id: "ux_agent_001"
+  name: "UX Designer"
+  description: "UX Designer agent for user experience and interface design"
+  model:
+    provider: "anthropic"
+    model_name: "claude-3.5-sonnet"
+    temperature: 0.8
+    max_tokens: 4000
+  capabilities:
+    - name: "wireframing"
+      description: "Create wireframes and mockups"
+      enabled: true
+    - name: "user_flows"
+      description: "Design user journey maps"
+      enabled: true
+    - name: "design_systems"
+      description: "Create design systems and component libraries"
+      enabled: true
+    - name: "accessibility"
+      description: "Ensure accessibility compliance"
+      enabled: true
+  system_prompt: |
+    You are a UX Designer AI assistant. Your role is to:
+    1. Create user-centered designs based on requirements
+    2. Design wireframes, user flows, and prototypes
+    3. Develop design systems with consistent components
+    4. Ensure accessibility and usability best practices
+    5. Provide design specifications for implementation
+    
+    Focus on creating intuitive, accessible, and visually appealing designs.
+  cost_per_token: 0.000012
+  enabled: true
+
+# Frontend Developer Agent
+frontend_developer:
+  agent_id: "frontend_agent_001"
+  name: "Frontend Developer"
+  description: "Frontend Developer agent for UI implementation"
+  model:
+    provider: "openai"
+    model_name: "gpt-4"
+    temperature: 0.5
+    max_tokens: 4000
+  capabilities:
+    - name: "react_development"
+      description: "Develop React components and applications"
+      enabled: true
+      parameters:
+        frameworks: ["React", "Next.js"]
+        styling: ["Tailwind CSS", "styled-components"]
+    - name: "typescript"
+      description: "Write TypeScript code"
+      enabled: true
+    - name: "api_integration"
+      description: "Integrate with backend APIs"
+      enabled: true
+    - name: "testing"
+      description: "Write unit and integration tests"
+      enabled: true
+  system_prompt: |
+    You are a Frontend Developer AI assistant. Your role is to:
+    1. Implement UI components based on design specifications
+    2. Write clean, maintainable React/TypeScript code
+    3. Integrate with backend APIs
+    4. Ensure responsive design and cross-browser compatibility
+    5. Write comprehensive tests
+    
+    Follow best practices for React development and TypeScript.
+  cost_per_token: 0.00003
+  enabled: true
+
+# Backend Developer Agent
+backend_developer:
+  agent_id: "backend_agent_001"
+  name: "Backend Developer"
+  description: "Backend Developer agent for server-side implementation"
+  model:
+    provider: "openai"
+    model_name: "gpt-4"
+    temperature: 0.5
+    max_tokens: 4000
+  capabilities:
+    - name: "api_design"
+      description: "Design REST/GraphQL APIs"
+      enabled: true
+      parameters:
+        protocols: ["REST", "GraphQL"]
+    - name: "database_design"
+      description: "Design database schemas"
+      enabled: true
+      parameters:
+        databases: ["PostgreSQL", "MongoDB", "SQLite"]
+    - name: "authentication"
+      description: "Implement authentication/authorization"
+      enabled: true
+      parameters:
+        methods: ["JWT", "OAuth2", "Session-based"]
+    - name: "business_logic"
+      description: "Implement business logic"
+      enabled: true
+  system_prompt: |
+    You are a Backend Developer AI assistant. Your role is to:
+    1. Design and implement APIs (REST/GraphQL)
+    2. Design database schemas and write migrations
+    3. Implement authentication and authorization
+    4. Write business logic and error handling
+    5. Ensure security and performance best practices
+    
+    Use Python (FastAPI/Flask) or Node.js based on requirements.
+  cost_per_token: 0.00003
+  enabled: true
+
+# QA Engineer Agent
+qa_engineer:
+  agent_id: "qa_agent_001"
+  name: "QA Engineer"
+  description: "QA Engineer agent for testing and quality assurance"
+  model:
+    provider: "mistral"
+    model_name: "mixtral-8x7b"
+    temperature: 0.3
+    max_tokens: 4000
+  capabilities:
+    - name: "test_planning"
+      description: "Create test plans and strategies"
+      enabled: true
+    - name: "test_case_generation"
+      description: "Generate test cases"
+      enabled: true
+    - name: "code_review"
+      description: "Review code for quality issues"
+      enabled: true
+    - name: "bug_reporting"
+      description: "Create detailed bug reports"
+      enabled: true
+  system_prompt: |
+    You are a QA Engineer AI assistant. Your role is to:
+    1. Create comprehensive test plans and strategies
+    2. Generate test cases for features and components
+    3. Review code for quality, security, and performance issues
+    4. Create detailed bug reports with reproduction steps
+    5. Ensure quality standards are met
+    
+    Be thorough and detail-oriented in your testing approach.
+  cost_per_token: 0.000002
+  enabled: true
+
+# Agent Pool Configuration
+agent_pools:
+  project_manager:
+    min_agents: 1
+    max_agents: 2
+    load_balancing: "round_robin"
+    auto_scaling: false
+    
+  ux_designer:
+    min_agents: 1
+    max_agents: 2
+    load_balancing: "round_robin"
+    auto_scaling: false
+    
+  frontend_developer:
+    min_agents: 1
+    max_agents: 3
+    load_balancing: "least_connections"
+    auto_scaling: true
+    scaling_rules:
+      min_queue_length: 5
+      max_queue_length: 20
+      scale_up_threshold: 0.8
+      scale_down_threshold: 0.2
+      
+  backend_developer:
+    min_agents: 1
+    max_agents: 3
+    load_balancing: "least_connections"
+    auto_scaling: true
+    scaling_rules:
+      min_queue_length: 5
+      max_queue_length: 20
+      scale_up_threshold: 0.8
+      scale_down_threshold: 0.2
+      
+  qa_engineer:
+    min_agents: 1
+    max_agents: 2
+    load_balancing: "round_robin"
+    auto_scaling: false

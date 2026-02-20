@@ -1,0 +1,209 @@
+# System-wide settings for the multi-agent orchestrator
+
+# Application settings
+application:
+  name: "Multi-Agent Orchestrator"
+  version: "0.1.0"
+  environment: "development"  # development, staging, production
+  debug: true
+  log_level: "INFO"  # DEBUG, INFO, WARNING, ERROR
+  log_file: "logs/orchestrator.log"
+  data_directory: "./data"
+  temp_directory: "./temp"
+
+# Server settings
+server:
+  host: "0.0.0.0"
+  port: 8000
+  workers: 4
+  reload: true  # Auto-reload on code changes (development only)
+  cors_origins:
+    - "http://localhost:3000"
+    - "http://localhost:8080"
+    - "https://*.example.com"
+  rate_limiting:
+    enabled: true
+    requests_per_minute: 100
+    burst_limit: 20
+
+# Database settings
+database:
+  type: "sqlite"  # sqlite, postgresql, mysql
+  sqlite:
+    path: "./data/orchestrator.db"
+    journal_mode: "WAL"
+    synchronous: "NORMAL"
+  postgresql:
+    host: "localhost"
+    port: 5432
+    database: "orchestrator"
+    username: "orchestrator"
+    password_env: "DB_PASSWORD"
+    pool_size: 10
+    max_overflow: 20
+  migrations:
+    auto_run: true
+    directory: "./migrations"
+
+# Task processing settings
+tasks:
+  max_concurrent_tasks: 10
+  task_timeout_seconds: 3600  # 1 hour
+  retry_policy:
+    max_retries: 3
+    retry_delay_seconds: 5
+    exponential_backoff: true
+  queue:
+    type: "memory"  # memory, redis, rabbitmq
+    redis:
+      host: "localhost"
+      port: 6379
+      db: 0
+      password_env: "REDIS_PASSWORD"
+
+# Agent settings
+agents:
+  health_check_interval_seconds: 60
+  max_agent_response_time_seconds: 300  # 5 minutes
+  agent_validation:
+    validate_before_assignment: true
+    validate_capabilities: true
+  monitoring:
+    enable_performance_metrics: true
+    metrics_interval_seconds: 30
+    alert_on_failure: true
+
+# Integration settings
+integrations:
+  slack:
+    enabled: true
+    signing_secret_env: "SLACK_SIGNING_SECRET"
+    bot_token_env: "SLACK_BOT_TOKEN"
+    default_channel: "#agent-requests"
+    event_types:
+      - "message"
+      - "app_mention"
+      - "interactive_message"
+      
+  kanban:
+    enabled: true
+    service: "github"  # github, trello, jira, custom
+    github:
+      token_env: "GITHUB_TOKEN"
+      owner: "your-org"
+      repo: "your-repo"
+      project_number: 1
+    trello:
+      key_env: "TRELLO_KEY"
+      token_env: "TRELLO_TOKEN"
+      board_id: "your-board-id"
+      
+  code_puppy:
+    enabled: true
+    executable_path: "./code_puppy"
+    timeout_seconds: 300
+    max_output_size_mb: 10
+
+# Desktop app settings
+desktop_app:
+  enabled: true
+  websocket_port: 8765
+  auto_start: true
+  system_tray: true
+  notifications:
+    enabled: true
+    sound: true
+    duration_seconds: 5
+
+# Security settings
+security:
+  authentication:
+    enabled: false  # Set to true for production
+    jwt_secret_env: "JWT_SECRET"
+    token_expiry_hours: 24
+  encryption:
+    enabled: true
+    key_env: "ENCRYPTION_KEY"
+  input_validation:
+    max_input_length: 10000
+    sanitize_html: true
+    validate_json: true
+
+# Monitoring and observability
+monitoring:
+  enable_metrics: true
+  metrics_port: 9090
+  enable_tracing: true
+  tracing_sample_rate: 0.1
+  enable_logging: true
+  structured_logging: true
+  
+  alerts:
+    enabled: true
+    slack_channel: "#alerts"
+    email_recipients: []
+    alert_conditions:
+      - metric: "error_rate"
+        threshold: 0.05  # 5%
+        duration: "5m"
+      - metric: "response_time_p95"
+        threshold: 5000  # 5 seconds
+        duration: "10m"
+      - metric: "queue_length"
+        threshold: 100
+        duration: "5m"
+
+# Cost tracking
+cost_tracking:
+  enabled: true
+  currency: "USD"
+  monthly_budget: 1000.0
+  budget_alert_threshold: 0.8  # Alert at 80% of budget
+  track_per_agent: true
+  track_per_project: true
+  track_per_user: false
+  reporting:
+    daily_report: true
+    weekly_report: true
+    monthly_report: true
+
+# Backup and recovery
+backup:
+  enabled: true
+  schedule: "0 2 * * *"  # Daily at 2 AM
+  retention_days: 30
+  locations:
+    - "./backups"
+    # - "s3://your-bucket/backups"  # Uncomment for cloud backup
+  include:
+    - database
+    - logs
+    - configurations
+
+# Development settings (only used in development environment)
+development:
+  mock_agents: true
+  mock_integrations: true
+  skip_authentication: true
+  verbose_logging: true
+  test_mode: false
+
+# Feature flags
+features:
+  enable_plan_validation: true
+  enable_auto_task_assignment: true
+  enable_parallel_processing: true
+  enable_agent_collaboration: false  # Experimental
+  enable_learning_mode: false  # Experimental
+
+# External services
+external_services:
+  github_api:
+    base_url: "https://api.github.com"
+    timeout_seconds: 30
+  openai_api:
+    base_url: "https://api.openai.com/v1"
+    timeout_seconds: 60
+  anthropic_api:
+    base_url: "https://api.anthropic.com/v1"
+    timeout_seconds: 60
